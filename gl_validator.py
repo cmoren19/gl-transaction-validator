@@ -33,5 +33,5 @@ def validate_journal(entries):
     return (
         total_debit > 0
         and total_credit > 0
-        and total_debit != total_credit
+        and total_debit == total_credit
     )
