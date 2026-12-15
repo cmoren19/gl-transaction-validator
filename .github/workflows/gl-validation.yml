@@ -23,12 +23,15 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-
-      - name: Install pytest
+          
+      - name: Install dependencies
         run: python -m pip install pytest
 
-      - name: Run automated tests
-        run: python -m pytest -v
+      - name: Run Unit Tests
+        run: python -m pytest test_gl_validator.py -v
+
+      - name: Run Integration Tests
+        run: python -m pytest tests/test_integration.py -v
 
   build:
     name: Package Application
