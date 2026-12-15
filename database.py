@@ -37,7 +37,7 @@ def get_account_status(db_path, account_code):
             """
             SELECT status
             FROM gl_accounts
-            WHERE account_number = ?
+            WHERE account_code = ?
             """,
             (account_code,)
         )
