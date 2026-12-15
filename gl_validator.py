@@ -1,10 +1,9 @@
 from decimal import Decimal
+from database import get_account_status
 
 
-VALID_ACCOUNTS = {"1000", "2000", "4000", "5000"}
+def validate_journal(entries, db_path):
 
-
-def validate_journal(entries):
     if not entries:
         return False
 
@@ -12,7 +11,13 @@ def validate_journal(entries):
     total_credit = Decimal("0")
 
     for entry in entries:
-        if entry["account"] not in VALID_ACCOUNTS:
+
+        account_status = get_account_status(
+            db_path,
+            entry["account"]
+        )
+
+        if account_status != "ACTIVE":
             return False
 
         debit = Decimal(str(entry["debit"]))
